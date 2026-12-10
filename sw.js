@@ -1,6 +1,6 @@
 // Guarda a app no iPad para funcionar sem internet.
 // Ao mudar qualquer ficheiro, subir a VERSAO para o iPad buscar a nova.
-const VERSAO = 'cronometro-v1';
+const VERSAO = 'cronometro-v2';
 const FICHEIROS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const FICHEIROS = [
   './js/ecra-ligado.js',
   './js/faixas.js',
   './js/formatar.js',
-  './js/iniciais.js',
+  './js/nome-atleta.js',
   './js/relogio.js',
   './js/textos.js',
   './icons/icone-180.png',

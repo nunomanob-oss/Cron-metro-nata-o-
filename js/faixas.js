@@ -1,6 +1,6 @@
 import { novoCronometro, iniciar, parar, repor, decorrido } from './cronometro.js';
 import { formatarTempo } from './formatar.js';
-import { limparIniciais } from './iniciais.js';
+import { limparNome, MAX_NOME } from './nome-atleta.js';
 
 const CHAVES_ESTADO = { pronto: 'toque_para_iniciar', a_correr: 'a_correr', terminado: 'terminado' };
 
@@ -13,15 +13,14 @@ function criarElemento(tag, classe) {
 /** Cria uma faixa no ecrã. Todo o texto entra por textContent ou value. */
 function criarFaixa(numero) {
   const raiz = criarElemento('section', 'faixa');
-  const iniciais = criarElemento('input', 'iniciais');
-  iniciais.type = 'text';
-  iniciais.maxLength = 3;
-  iniciais.placeholder = String(numero);
-  iniciais.autocomplete = 'off';
-  iniciais.autocapitalize = 'characters';
-  iniciais.spellcheck = false;
-  iniciais.setAttribute('autocorrect', 'off');
-  iniciais.setAttribute('enterkeyhint', 'done');
+  const campoNome = criarElemento('input', 'nome');
+  campoNome.type = 'text';
+  campoNome.maxLength = MAX_NOME;
+  campoNome.autocomplete = 'off';
+  campoNome.autocapitalize = 'words';
+  campoNome.spellcheck = false;
+  campoNome.setAttribute('autocorrect', 'off');
+  campoNome.setAttribute('enterkeyhint', 'done');
 
   const mostrador = criarElemento('div', 'mostrador');
   const tempo = criarElemento('div', 'tempo');
@@ -34,8 +33,8 @@ function criarFaixa(numero) {
   const botaoRepor = criarElemento('button', 'botao botao-repor');
   botaoRepor.type = 'button';
 
-  raiz.append(iniciais, mostrador, botaoParar, botaoRepor);
-  return { numero, raiz, iniciais, tempo, estado, botaoParar, botaoRepor, cronometro: novoCronometro() };
+  raiz.append(campoNome, mostrador, botaoParar, botaoRepor);
+  return { numero, raiz, campoNome, tempo, estado, botaoParar, botaoRepor, cronometro: novoCronometro() };
 }
 
 /**
@@ -58,7 +57,8 @@ export function montarFaixas(contentor, { numFaixas, agora, textoDe }) {
     for (const f of faixas) {
       f.botaoParar.textContent = textoDe('parar');
       f.botaoRepor.textContent = textoDe('repor');
-      f.iniciais.setAttribute('aria-label', `${textoDe('iniciais')} ${f.numero}`);
+      f.campoNome.setAttribute('aria-label', `${textoDe('nome_atleta')} ${f.numero}`);
+      f.campoNome.placeholder = `${textoDe('atleta')} ${f.numero}`;
       f.raiz.setAttribute('aria-label', `${textoDe('faixa')} ${f.numero}`);
       desenhar(f, agora());
     }
@@ -79,9 +79,12 @@ export function montarFaixas(contentor, { numFaixas, agora, textoDe }) {
       f.cronometro = repor(f.cronometro);
       desenhar(f, agora());
     });
-    f.iniciais.addEventListener('input', () => {
-      const limpo = limparIniciais(f.iniciais.value);
-      if (limpo !== f.iniciais.value) f.iniciais.value = limpo;
+    f.campoNome.addEventListener('input', () => {
+      const limpo = limparNome(f.campoNome.value, { aEscrever: true });
+      if (limpo !== f.campoNome.value) f.campoNome.value = limpo;
+    });
+    f.campoNome.addEventListener('change', () => {
+      f.campoNome.value = limparNome(f.campoNome.value);
     });
     contentor.append(f.raiz);
   }

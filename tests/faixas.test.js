@@ -51,7 +51,7 @@ describe('ecrã das faixas', () => {
 
   it('tocar no botão Parar ou nas iniciais não inicia a faixa', () => {
     tocar(faixa(3).querySelector('.botao-parar'));
-    tocar(faixa(3).querySelector('.iniciais'));
+    tocar(faixa(3).querySelector('.nome'));
     expect(faixa(3).dataset.estado).toBe('pronto');
   });
 
@@ -74,10 +74,33 @@ describe('ecrã das faixas', () => {
     for (let n = 1; n <= 4; n++) expect(tempo(n)).toBe('0:02.0');
   });
 
-  it('limpa as iniciais escritas', () => {
-    const campo = faixa(1).querySelector('.iniciais');
-    campo.value = 'j.m<script>';
+  it('limpa o nome escrito (iniciais ou alcunha, até 10 caracteres)', () => {
+    const campo = faixa(1).querySelector('.nome');
+    campo.value = '<b>Ana</b> Beatriz Silva';
     campo.dispatchEvent(new Event('input'));
-    expect(campo.value).toBe('JMS');
+    expect(campo.value).toBe('bAnab Beat');
+  });
+
+  it('o nome pode ser mudado a qualquer momento, mesmo a correr, sem mexer no tempo', () => {
+    const campo = faixa(2).querySelector('.nome');
+    tocar(faixa(2));
+    instante += 3000;
+    tocar(campo);
+    campo.value = 'Rui';
+    campo.dispatchEvent(new Event('input'));
+    instante += 1000;
+    campo.value = 'Tó';
+    campo.dispatchEvent(new Event('input'));
+    painel.atualizarTempos();
+    expect(campo.value).toBe('Tó');
+    expect(campo.disabled).toBe(false);
+    expect(faixa(2).dataset.estado).toBe('a_correr');
+    expect(tempo(2)).toBe('0:04.0');
+    tocar(faixa(2).querySelector('.botao-parar'));
+    expect(campo.disabled).toBe(false);
+  });
+
+  it('mostra "Atleta N" no campo vazio', () => {
+    expect(faixa(3).querySelector('.nome').placeholder).toBe('Atleta 3');
   });
 });
