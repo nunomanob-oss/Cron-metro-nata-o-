@@ -1,0 +1,130 @@
+/* Cores Okabe-Ito: distinguem-se também com daltonismo. Texto preto em todas. */
+:root {
+  --fundo: #111418;
+  --texto-claro: #f5f7fa;
+  --faixa-1: #e69f00;
+  --faixa-2: #56b4e9;
+  --faixa-3: #009e73;
+  --faixa-4: #cc79a7;
+  --alvo-minimo: 88px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  background: var(--fundo);
+  color: var(--texto-claro);
+  font-family: -apple-system, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+button, input, .faixa { touch-action: manipulation; }
+
+button, .faixa {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+}
+
+.barra h1 { margin: 0; font-size: 24px; flex: 0 0 auto; }
+
+.aviso {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 16px;
+  color: #ffd166;
+}
+
+.barra .botao:first-of-type { margin-left: auto; }
+
+.botao {
+  min-height: 64px;
+  min-width: 96px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  transition: transform 100ms ease-out, filter 100ms;
+}
+.botao:active { transform: scale(0.97); filter: brightness(0.85); }
+.botao:disabled { opacity: 0.35; }
+
+.botao-principal { background: var(--texto-claro); color: #000; }
+.botao-secundario { background: #2b3138; color: var(--texto-claro); }
+
+.faixas {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 8px 8px;
+  min-height: 0;
+}
+
+.faixa {
+  display: grid;
+  grid-template-columns: 120px 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  border-radius: 20px;
+  color: #000;
+  min-height: var(--alvo-minimo);
+}
+.faixa:nth-child(1) { background: var(--faixa-1); }
+.faixa:nth-child(2) { background: var(--faixa-2); }
+.faixa:nth-child(3) { background: var(--faixa-3); }
+.faixa:nth-child(4) { background: var(--faixa-4); }
+.faixa:active { filter: brightness(0.9); }
+
+.iniciais {
+  width: 100%;
+  min-height: 72px;
+  font-size: 40px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  border: 3px solid rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  color: #000;
+}
+
+.mostrador { display: flex; flex-direction: column; min-width: 0; }
+
+.tempo {
+  font-size: clamp(48px, 13vh, 120px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.estado { font-size: 20px; font-weight: 600; }
+
+.faixa .botao {
+  min-height: var(--alvo-minimo);
+  min-width: 140px;
+  background: #000;
+  color: #fff;
+}
+.faixa .botao-repor { background: rgba(0, 0, 0, 0.25); color: #000; min-width: 120px; }
