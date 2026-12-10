@@ -8,6 +8,8 @@ Cronómetro para treino de natação e apneia no iPad: uma faixa grande e colori
 
 Em desenvolvimento: fase **F0**, protótipo com 4 faixas no Safari do iPad.
 
+Abrir a app: https://nunomanob-oss.github.io/Cron-metro-nata-o-/
+
 | Fase | O quê |
 |---|---|
 | F0 | Protótipo com 4 faixas no Safari do iPad |
