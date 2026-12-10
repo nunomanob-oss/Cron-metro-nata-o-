@@ -1,0 +1,20 @@
+{
+  "name": "cronometro-natacao",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Cronómetro de natação para iPad, com uma faixa por atleta",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "5.1.2"
+  }
+}

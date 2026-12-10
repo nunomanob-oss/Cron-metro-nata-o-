@@ -28,8 +28,13 @@ Os treinos ficam guardados só no próprio iPad. Usam-se apenas iniciais ou alcu
 
 ## Desenvolvimento
 
-Ainda sem código. Os testes vão usar o [Vitest](https://vitest.dev/) e correr com `npm test`.
+Precisa do Node.js 22.12 ou mais recente (versão LTS de nodejs.org).
+
+```sh
+npm install    # instala o Vitest
+npm test       # corre os testes
+```
 
 ## Licença
 
-A definir (prevista: MIT).
+MIT. Ver [LICENSE](LICENSE).
