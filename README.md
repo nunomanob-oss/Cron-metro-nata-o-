@@ -15,6 +15,7 @@ Em desenvolvimento: fase **F0**, protótipo com 4 faixas no Safari do iPad.
 | F2 | Frequência cardíaca por braçadeira Bluetooth (no browser Bluefy) |
 | F3 | Exportar treinos em JSON e CSV para a Swim Coach Pro |
 | F4 | Treino real na piscina |
+| F5 | Consola própria numa mala estanque: ecrãs na tampa, teclas na base, arrumação das braçadeiras; marca própria e venda |
 
 ## Como vai funcionar
 
