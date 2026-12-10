@@ -52,3 +52,8 @@ manterEcraLigado(navigator, document, (estado) => {
     if (estadoEcra !== 'ligado') pedirDeNovo();
   });
 });
+
+// Funcionar sem internet: só existe com HTTPS (ou localhost).
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
