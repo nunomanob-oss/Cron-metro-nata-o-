@@ -1,6 +1,6 @@
 // Guarda a app no iPad para funcionar sem internet.
 // Ao mudar qualquer ficheiro, subir a VERSAO para o iPad buscar a nova.
-const VERSAO = 'cronometro-v2';
+const VERSAO = 'cronometro-v3';
 const FICHEIROS = [
   './',
   './index.html',
