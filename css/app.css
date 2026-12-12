@@ -83,7 +83,7 @@ button, .faixa {
 
 .faixa {
   display: grid;
-  grid-template-columns: 300px 1fr auto auto;
+  grid-template-columns: minmax(140px, min(300px, 22vw)) minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 16px;
   padding: 0 16px;
@@ -113,7 +113,7 @@ button, .faixa {
 .mostrador { display: flex; flex-direction: column; min-width: 0; }
 
 .tempo {
-  font-size: clamp(48px, 13vh, 120px);
+  font-size: clamp(48px, min(13vh, 9vw), 120px);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -130,3 +130,58 @@ button, .faixa {
 .faixa .botao-repor { background: rgba(0, 0, 0, 0.25); color: #000; min-width: 120px; }
 
 .nome::placeholder { color: rgba(0, 0, 0, 0.45); font-weight: 600; }
+
+/* Telemóvel na vertical: nome em cima, tempo e botões por baixo. */
+@media (max-width: 700px) and (min-height: 501px) {
+  .barra { flex-wrap: wrap; gap: 8px; padding: 6px 10px; }
+  .barra h1 { font-size: 20px; }
+  .aviso { order: 9; flex-basis: 100%; font-size: 13px; }
+  .botao { min-height: 48px; min-width: 64px; padding: 0 14px; font-size: 18px; }
+
+  .faixas { gap: 6px; padding: 0 6px 6px; }
+  .faixa {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "nome nome nome" "mostrador parar repor";
+    gap: 6px 8px;
+    padding: 8px 10px;
+    border-radius: 16px;
+    min-height: 0;
+  }
+  .nome { grid-area: nome; min-height: 40px; font-size: 20px; border-width: 2px; }
+  .mostrador { grid-area: mostrador; }
+  .tempo { font-size: clamp(28px, min(11vw, 7vh), 56px); }
+  .estado { font-size: 13px; }
+  .faixa .botao-parar { grid-area: parar; }
+  .faixa .botao-repor { grid-area: repor; }
+  .faixa .botao, .faixa .botao-repor { min-height: 56px; min-width: 72px; padding: 0 10px; }
+}
+
+/* Telemóveis pequenos na vertical (iPhone SE): ainda mais compacto. */
+@media (max-width: 700px) and (min-height: 501px) and (max-height: 640px) {
+  .barra h1 { font-size: 17px; }
+  .barra .botao { min-height: 44px; min-width: 48px; padding: 0 10px; font-size: 16px; }
+  .faixa { padding: 6px 8px; gap: 4px 6px; }
+  .nome { min-height: 34px; font-size: 18px; }
+  .faixa .botao, .faixa .botao-repor { min-height: 46px; min-width: 64px; font-size: 16px; }
+}
+
+/* Telemóvel na horizontal (pouca altura): tudo numa linha, mais compacto. */
+@media (max-height: 500px) {
+  .barra { padding: 4px 10px; gap: 10px; }
+  .barra h1 { font-size: 18px; }
+  .aviso { font-size: 12px; line-height: 1.2; }
+  .botao { min-height: 40px; min-width: 64px; padding: 0 14px; font-size: 16px; }
+
+  .faixas { gap: 4px; padding: 0 6px 4px; }
+  .faixa {
+    grid-template-columns: minmax(90px, 160px) minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 0 10px;
+    border-radius: 12px;
+    min-height: 0;
+  }
+  .nome { min-height: 36px; font-size: 18px; border-width: 2px; }
+  .tempo { font-size: clamp(24px, min(10vh, 7vw), 52px); }
+  .estado { font-size: 11px; }
+  .faixa .botao, .faixa .botao-repor { min-height: 44px; min-width: 80px; }
+}
